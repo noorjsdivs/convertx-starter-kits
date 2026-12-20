@@ -1,0 +1,439 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * ConvertX design tokens
+ * ----------------------
+ * Components reference semantic tokens only (bg-surface, text-muted-foreground,
+ * border-border …), never raw colors. Dark is the default theme; `.light` is
+ * applied by next-themes. Both themes keep text contrast at WCAG AA or better.
+ */
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is(.light *));
+
+/*
+ * Palette (from Coolors trending, 2026-12): accents "Vivid Spectrum"
+ * #8338EC violet · #3A86FF azure · #FF006E rose · #FFBE0B amber · #FB5607
+ * orange; neutrals "Gray Scale" #F8F9FA → #212529. Neutral (untinted)
+ * surfaces keep photos and video colour-true next to the UI. Every text pair
+ * meets WCAG AA (≥4.5:1), icons and rings ≥3:1 — see ADR-021.
+ */
+:root,
+.dark {
+  color-scheme: dark;
+
+  --background: #111315;
+  --surface: #16191c;
+  --elevated: #212529;
+  --foreground: #f8f9fa;
+  --muted: #212529;
+  --muted-foreground: #adb5bd;
+  --subtle-foreground: #8b949c;
+  --border: #2b3035;
+  --border-strong: #495057;
+  --input: #343a40;
+
+  /* Violet primary: white text 5.6:1; hover goes darker (6.8:1). */
+  --primary: #8338ec;
+  --primary-hover: #7128e0;
+  --primary-foreground: #ffffff;
+  --brand: #8338ec;
+  --brand-foreground: #b08cff;
+  --brand-soft: rgb(131 56 236 / 0.16);
+  --ring: #9b5cff;
+
+  --secondary: #22262a;
+  --secondary-foreground: #f8f9fa;
+  /* Translucent so hover/highlight shows on any surface, glass menus included. */
+  --accent: rgb(248 249 250 / 0.08);
+  --accent-foreground: #f8f9fa;
+  /* Selected segment of a segmented control / tab list (raised, lighter). */
+  --segment: #343a40;
+
+  --success: #3dd68c;
+  --success-soft: rgb(61 214 140 / 0.14);
+  --warning: #ffbe0b;
+  --warning-soft: rgb(255 190 11 / 0.14);
+  /* Bright red reads on dark surfaces; filled buttons use dark text (6.15:1). */
+  --destructive: #ff5c5c;
+  --destructive-soft: rgb(255 92 92 / 0.14);
+  --destructive-foreground: #111315;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--elevated);
+  --popover-foreground: var(--foreground);
+
+  --sidebar: #0e1012;
+  --sidebar-foreground: #ced4da;
+  --sidebar-accent: #212529;
+  --sidebar-accent-foreground: #f8f9fa;
+  --sidebar-border: #1f2327;
+
+  /* Media-kind accents (file icons, charts): one palette hue each. */
+  --kind-image: #3a86ff;
+  --kind-video: #ff4d94;
+  --kind-audio: #ffbe0b;
+  --kind-document: #fb5607;
+
+  /* Elevation: black shadows need ~2× opacity to read on dark surfaces, and
+     raised surfaces catch light on their top edge (the highlight). */
+  --shadow-color: 0 0% 0%;
+  --shadow-strength: 2.2;
+  --highlight: rgb(255 255 255 / 0.06);
+  --overlay: rgb(0 0 0 / 0.55);
+}
+
+.light {
+  color-scheme: light;
+
+  --background: #f8f9fa;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --foreground: #212529;
+  --muted: #e9ecef;
+  --muted-foreground: #495057;
+  --subtle-foreground: #636b73;
+  --border: #dee2e6;
+  --border-strong: #ced4da;
+  --input: #ced4da;
+
+  --primary: #7a2ee6;
+  --primary-hover: #6a1fd6;
+  --primary-foreground: #ffffff;
+  --brand: #8338ec;
+  --brand-foreground: #6a1fd6;
+  --brand-soft: rgb(131 56 236 / 0.1);
+  --ring: #8338ec;
+
+  --secondary: #eef0f2;
+  --secondary-foreground: #212529;
+  --accent: rgb(33 37 41 / 0.06);
+  --accent-foreground: #212529;
+  --segment: #ffffff;
+
+  --success: #127a3a;
+  --success-soft: rgb(18 122 58 / 0.1);
+  --warning: #975a00;
+  --warning-soft: rgb(151 90 0 / 0.1);
+  --destructive: #c0271d;
+  --destructive-soft: rgb(192 39 29 / 0.1);
+  --destructive-foreground: #ffffff;
+
+  --sidebar: #f1f3f5;
+  --sidebar-foreground: #343a40;
+  --sidebar-accent: #e2e6ea;
+  --sidebar-accent-foreground: #212529;
+  --sidebar-border: #dee2e6;
+
+  --kind-image: #1f6feb;
+  --kind-video: #d6005c;
+  --kind-audio: #a16207;
+  --kind-document: #d24308;
+
+  --shadow-color: 210 11% 15%;
+  --shadow-strength: 1;
+  --highlight: rgb(255 255 255 / 0.85);
+  --overlay: rgb(33 37 41 / 0.32);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", "Cascadia Code", monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-segment: var(--segment);
+  --color-overlay: var(--overlay);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-kind-image: var(--kind-image);
+  --color-kind-video: var(--kind-video);
+  --color-kind-audio: var(--kind-audio);
+  --color-kind-document: var(--kind-document);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /*
+   * Elevation scale. Every level pairs a tight contact shadow with a soft
+   * ambient one; raised levels add a 1px top highlight so edges read as lit.
+   * `--shadow-strength` scales opacity per theme.
+   */
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength)));
+  --shadow-sm:
+    0 1px 2px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))),
+    0 1px 3px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength)));
+  /* Cards and panels resting on the page. */
+  --shadow-card:
+    inset 0 1px 0 var(--highlight),
+    0 1px 2px hsl(var(--shadow-color) / calc(0.05 * var(--shadow-strength)));
+  /* Buttons, selected segments: sits above its container. */
+  --shadow-raised:
+    inset 0 1px 0 var(--highlight),
+    0 0 0 0.5px hsl(var(--shadow-color) / calc(0.06 * var(--shadow-strength))),
+    0 1px 2px hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength)));
+  /* Tracks that hold raised segments: slightly sunken. */
+  --shadow-inset: inset 0 1px 2px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength)));
+  /* Menus, popovers, toasts, the palette: float above everything. */
+  --shadow-overlay:
+    inset 0 1px 0 var(--highlight),
+    0 0 0 0.5px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))),
+    0 2px 4px -1px hsl(var(--shadow-color) / calc(0.08 * var(--shadow-strength))),
+    0 12px 32px -6px hsl(var(--shadow-color) / calc(0.18 * var(--shadow-strength)));
+  /* Modal dialogs: the highest level. */
+  --shadow-dialog:
+    inset 0 1px 0 var(--highlight),
+    0 8px 16px -8px hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength))),
+    0 28px 64px -12px hsl(var(--shadow-color) / calc(0.24 * var(--shadow-strength)));
+  /* Slider knob: crisp outline plus drop. */
+  --shadow-thumb:
+    0 0 0 0.5px rgb(0 0 0 / 0.22), 0 1px 3px rgb(0 0 0 / 0.3), 0 2px 6px -2px rgb(0 0 0 / 0.2);
+  /* Filled primary/destructive buttons: lit top edge, shaded bottom edge, coloured glow. */
+  --shadow-gloss:
+    inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    0 1px 2px hsl(var(--shadow-color) / calc(0.12 * var(--shadow-strength))),
+    0 2px 10px -3px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-elevated: var(--shadow-overlay);
+
+  /*
+   * Motion. One easing family for the whole app: `snappy` decelerates hard
+   * (things arrive, they don't drift), `spring` overshoots slightly for
+   * success moments. Transitions stay under 300 ms; the success pop
+   * (560 ms), the done flash (1.2 s) and loops are deliberate exceptions.
+   */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* `backwards`, never `both`: a fill that outlives the animation keeps a
+     transform on the element, which turns it into the containing block of
+     every position: fixed descendant. */
+  --animate-page-in: page-in 280ms var(--ease-snappy) backwards;
+  --animate-row-in: row-in 260ms var(--ease-snappy) backwards;
+  --animate-success-pop: success-pop 560ms var(--ease-spring);
+  --animate-done-flash: done-flash 1.2s ease-out;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-sheen: sheen 1.6s var(--ease-snappy) infinite;
+  --animate-indeterminate: indeterminate 1.3s var(--ease-snappy) infinite;
+  --animate-live-dot: live-dot 1.6s ease-out infinite;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.995);
+    }
+  }
+  @keyframes success-pop {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--success) 55%, transparent);
+    }
+    35% {
+      transform: scale(1.16);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+  @keyframes done-flash {
+    from {
+      background-color: var(--success-soft);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @keyframes sheen {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+  @keyframes indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(260%);
+    }
+  }
+  @keyframes live-dot {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+}
+
+/* Loading placeholder: a light band sweeping across. */
+@utility shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Frosted surface for floating UI (menus, popovers, toasts). */
+@utility glass {
+  background-color: color-mix(in oklab, var(--popover) 82%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--popover);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Soft top-down sheen for filled buttons. */
+@utility gloss {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    font-size: 13px;
+    line-height: 1.45;
+    /* Desktop apps should not rubber-band or select chrome text by accident. */
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Re-enable selection where users expect to copy text. */
+  input,
+  textarea,
+  [data-selectable],
+  code,
+  pre {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/*
+ * Theme switch (src/lib/theme-transition.ts): turn off the default
+ * cross-fade so the new theme is revealed only by the circle clip-path, on top
+ * of the old snapshot.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,11 @@
+# Keep LF everywhere so `pnpm format:check` and rustfmt pass on Windows
+# checkouts too (Git for Windows defaults to CRLF conversion otherwise).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary

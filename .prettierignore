@@ -1,0 +1,7 @@
+.next
+out
+target
+src-tauri
+pnpm-lock.yaml
+src/types/bindings
+video

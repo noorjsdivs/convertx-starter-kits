@@ -1,0 +1,29 @@
+[package]
+name = "convertx-app"
+description = "ConvertX desktop shell: Tauri commands, events and window integration."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+default-run = "convertx-app"
+
+[lib]
+# The `_lib` suffix avoids a name clash with the binary on Windows.
+name = "convertx_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+convertx-core.workspace = true
+convertx-system.workspace = true
+tauri = { workspace = true, features = ["protocol-asset"] }
+tauri-plugin-dialog.workspace = true
+tauri-plugin-opener.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
