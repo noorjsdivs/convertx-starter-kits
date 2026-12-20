@@ -38,12 +38,12 @@ It is a starting point, not the product. The image, video, audio and PDF engines
 
 ## Get the full version
 
-| | |
-| --- | --- |
+|                                 |                                           |
+| ------------------------------- | ----------------------------------------- |
 | ☕ **Get the full source code** | <https://buymeacoffee.com/reactbd/extras> |
-| ▶ **Watch the free course** | <https://youtu.be/mnqhBF9R2zw> |
-| Support the channel | <https://buymeacoffee.com/reactbd> |
-| Author | <https://reactbd.com> |
+| ▶ **Watch the free course**     | <https://youtu.be/mnqhBF9R2zw>            |
+| Support the channel             | <https://buymeacoffee.com/reactbd>        |
+| Author                          | <https://reactbd.com>                     |
 
 The full version adds:
 
@@ -58,30 +58,30 @@ The full version adds:
 
 Every part is a chapter of one video. This kit is where Part 08 ends, so you can pick up at **Part 09** and build the engines yourself.
 
-| Part | Chapter | Watch |
-| --- | --- | --- |
-| 00 | Intro: ConvertX and all 14 tools, live | [0:00](https://youtu.be/mnqhBF9R2zw?t=0) |
-| 01 | Setup on macOS, Windows and Linux | [9:35](https://youtu.be/mnqhBF9R2zw?t=575) |
-| 02 | The architecture, and an empty project | [15:20](https://youtu.be/mnqhBF9R2zw?t=920) |
-| 03 | Rust essentials for this project | [21:33](https://youtu.be/mnqhBF9R2zw?t=1293) |
-| 04 | The core crate: errors and file formats | [43:53](https://youtu.be/mnqhBF9R2zw?t=2633) |
-| 05 | Inspection, safe outputs and cancellation | [1:04:07](https://youtu.be/mnqhBF9R2zw?t=3847) |
-| 06 | System checks, Tauri commands and typed IPC | [1:30:54](https://youtu.be/mnqhBF9R2zw?t=5454) |
-| 07 | The design system | [1:53:43](https://youtu.be/mnqhBF9R2zw?t=6823) |
-| 08 | The app shell · **this starter kit** | [2:11:47](https://youtu.be/mnqhBF9R2zw?t=7907) |
-| 09 | Image engine: options and safe decoding | [2:31:43](https://youtu.be/mnqhBF9R2zw?t=9103) |
-| 10 | Image engine: encoders, target size and resize | [2:52:14](https://youtu.be/mnqhBF9R2zw?t=10334) |
-| 11 | Image engine: editing and watermarks | [3:12:24](https://youtu.be/mnqhBF9R2zw?t=11544) |
-| 12 | The job engine | [3:25:15](https://youtu.be/mnqhBF9R2zw?t=12315) |
-| 13 | History, settings and presets with SQLite | [3:53:36](https://youtu.be/mnqhBF9R2zw?t=14016) |
-| 14 | The image tools and the drop ring | [4:17:17](https://youtu.be/mnqhBF9R2zw?t=15437) |
-| 15 | FFmpeg foundations | [4:34:27](https://youtu.be/mnqhBF9R2zw?t=16467) |
-| 16 | The video engine and tools | [5:00:35](https://youtu.be/mnqhBF9R2zw?t=18035) |
-| 17 | Audio and the media UI | [5:18:20](https://youtu.be/mnqhBF9R2zw?t=19100) |
-| 18 | The PDF engine and tools | [5:37:04](https://youtu.be/mnqhBF9R2zw?t=20224) |
-| 19 | Testing and the quality gate | [5:57:59](https://youtu.be/mnqhBF9R2zw?t=21479) |
-| 20 | Shipping on every OS | [6:13:16](https://youtu.be/mnqhBF9R2zw?t=22396) |
-| 21 | Recap and what to build next | [6:22:32](https://youtu.be/mnqhBF9R2zw?t=22952) |
+| Part | Chapter                                        | Watch                                           |
+| ---- | ---------------------------------------------- | ----------------------------------------------- |
+| 00   | Intro: ConvertX and all 14 tools, live         | [0:00](https://youtu.be/mnqhBF9R2zw?t=0)        |
+| 01   | Setup on macOS, Windows and Linux              | [9:35](https://youtu.be/mnqhBF9R2zw?t=575)      |
+| 02   | The architecture, and an empty project         | [15:20](https://youtu.be/mnqhBF9R2zw?t=920)     |
+| 03   | Rust essentials for this project               | [21:33](https://youtu.be/mnqhBF9R2zw?t=1293)    |
+| 04   | The core crate: errors and file formats        | [43:53](https://youtu.be/mnqhBF9R2zw?t=2633)    |
+| 05   | Inspection, safe outputs and cancellation      | [1:04:07](https://youtu.be/mnqhBF9R2zw?t=3847)  |
+| 06   | System checks, Tauri commands and typed IPC    | [1:30:54](https://youtu.be/mnqhBF9R2zw?t=5454)  |
+| 07   | The design system                              | [1:53:43](https://youtu.be/mnqhBF9R2zw?t=6823)  |
+| 08   | The app shell · **this starter kit**           | [2:11:47](https://youtu.be/mnqhBF9R2zw?t=7907)  |
+| 09   | Image engine: options and safe decoding        | [2:31:43](https://youtu.be/mnqhBF9R2zw?t=9103)  |
+| 10   | Image engine: encoders, target size and resize | [2:52:14](https://youtu.be/mnqhBF9R2zw?t=10334) |
+| 11   | Image engine: editing and watermarks           | [3:12:24](https://youtu.be/mnqhBF9R2zw?t=11544) |
+| 12   | The job engine                                 | [3:25:15](https://youtu.be/mnqhBF9R2zw?t=12315) |
+| 13   | History, settings and presets with SQLite      | [3:53:36](https://youtu.be/mnqhBF9R2zw?t=14016) |
+| 14   | The image tools and the drop ring              | [4:17:17](https://youtu.be/mnqhBF9R2zw?t=15437) |
+| 15   | FFmpeg foundations                             | [4:34:27](https://youtu.be/mnqhBF9R2zw?t=16467) |
+| 16   | The video engine and tools                     | [5:00:35](https://youtu.be/mnqhBF9R2zw?t=18035) |
+| 17   | Audio and the media UI                         | [5:18:20](https://youtu.be/mnqhBF9R2zw?t=19100) |
+| 18   | The PDF engine and tools                       | [5:37:04](https://youtu.be/mnqhBF9R2zw?t=20224) |
+| 19   | Testing and the quality gate                   | [5:57:59](https://youtu.be/mnqhBF9R2zw?t=21479) |
+| 20   | Shipping on every OS                           | [6:13:16](https://youtu.be/mnqhBF9R2zw?t=22396) |
+| 21   | Recap and what to build next                   | [6:22:32](https://youtu.be/mnqhBF9R2zw?t=22952) |
 
 ## What's included
 
@@ -142,15 +142,15 @@ cp .env.example .env
 
 ### Scripts
 
-| Command | What it does |
-| --- | --- |
-| `pnpm app:dev` | The desktop app (Next.js dev server + Tauri) |
-| `pnpm dev` | The interface in a browser, native features off |
-| `pnpm app:build` | Release bundles in `target/release/bundle` (unsigned) |
-| `pnpm check:env` | Checks the Rust, Cargo, Node.js and pnpm versions |
-| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm build` | ESLint, TypeScript, Vitest, static export |
-| `pnpm types:bindings` | Regenerates the TypeScript types from Rust |
-| `cargo test --workspace` | The Rust tests |
+| Command                                                     | What it does                                          |
+| ----------------------------------------------------------- | ----------------------------------------------------- |
+| `pnpm app:dev`                                              | The desktop app (Next.js dev server + Tauri)          |
+| `pnpm dev`                                                  | The interface in a browser, native features off       |
+| `pnpm app:build`                                            | Release bundles in `target/release/bundle` (unsigned) |
+| `pnpm check:env`                                            | Checks the Rust, Cargo, Node.js and pnpm versions     |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm build` | ESLint, TypeScript, Vitest, static export             |
+| `pnpm types:bindings`                                       | Regenerates the TypeScript types from Rust            |
+| `cargo test --workspace`                                    | The Rust tests                                        |
 
 The quality gate, as CI runs it:
 

@@ -30,12 +30,12 @@ All frontend ↔ Rust communication goes through Tauri commands registered in `s
 
 ## Implemented commands
 
-| Command                         | Args                             | Result               | Notes                                                                                         |
-| ------------------------------- | -------------------------------- | -------------------- | --------------------------------------------------------------------------------------------- |
-| `get_app_info`                  | —                                | `AppInfo`            | name, version, os, arch, debug build, Tauri version                                           |
-| `get_system_info`               | —                                | `SystemInfo`         | OS, CPU, cores, memory. No host or user names.                                                |
-| `check_processing_dependencies` | —                                | `DependencyStatus[]` | Runs each candidate binary with `-hide_banner -version` (5 s timeout)                         |
-| `inspect_files`                 | `{ paths: string[] }` (≤ 10,000) | `InspectionReport`   | Read-only; per-path `ok`/`error`; folders expanded to depth 8 / 2,000 files; `truncated` flag |
+| Command                         | Args                             | Result               | Notes                                                                                                                       |
+| ------------------------------- | -------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `get_app_info`                  | —                                | `AppInfo`            | name, version, os, arch, debug build, Tauri version                                                                         |
+| `get_system_info`               | —                                | `SystemInfo`         | OS, CPU, cores, memory. No host or user names.                                                                              |
+| `check_processing_dependencies` | —                                | `DependencyStatus[]` | Runs each candidate binary with `-hide_banner -version` (5 s timeout)                                                       |
+| `inspect_files`                 | `{ paths: string[] }` (≤ 10,000) | `InspectionReport`   | Read-only; per-path `ok`/`error`; folders expanded to depth 8 / 2,000 files; `truncated` flag                               |
 | `open_link`                     | `{ url: string }` (≤ 2,048)      | `null`               | Opens an `https` link to an allow-listed host (Buy Me a Coffee, YouTube, GitHub, reactbd.com, Medium) in the system browser |
 
 ### `InspectionReport`

@@ -76,10 +76,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: pnpm/action-setup@v4
+      # No `cache: pnpm` here: the audit reads the lockfile and installs nothing,
+      # so there is no pnpm store to cache (the post step would fail).
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
       - run: pnpm audit --prod
 
   tauri-build:
